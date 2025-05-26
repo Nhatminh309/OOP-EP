@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="788.0" prefWidth="1326.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+
+    <!-- Logo and title area -->
+    <VBox alignment="CENTER" prefHeight="102.0" prefWidth="231.0">
+        <children>
+            <Pane prefHeight="102.0" prefWidth="237.0">
+                <children>
+                    <ImageView fx:id="aimsImage" fitHeight="94.0" fitWidth="115.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
+                        <image>
+                            <Image url="@../fxml/images/Logo.png" />
+                        </image>
+                    </ImageView>
+                    <Label layoutX="6.0" layoutY="68.0" prefHeight="41.0" prefWidth="100.0" text="Refund" textAlignment="CENTER" textFill="#5091e6">
+                        <font>
+                            <Font size="23.0" />
+                        </font>
+                    </Label>
+                </children>
+            </Pane>
+        </children>
+    </VBox>
+
+    <!-- Form area for transaction details -->
+    <VBox alignment="CENTER" spacing="10.0" AnchorPane.leftAnchor="300.0" AnchorPane.rightAnchor="300.0" AnchorPane.topAnchor="100.0">
+        <Label text="Mã đơn hàng:" />
+        <TextField fx:id="OrderId" promptText="Nhập mã đơn hàng" />
+        <!-- Transaction reference code -->
+        <Label text="Số hóa đơn:" />
+        <TextField fx:id="TxnRef" promptText="Nhập số hóa đơn" />
+
+        <!-- Transaction code -->
+        <Label text="Mã giao dịch:" />
+        <TextField fx:id="TransactionNo" promptText="Nhập mã giao dịch" />
+
+        <!-- Transaction date -->
+        <Label text="Ngày giao dịch (YYYY-MM-DD HH:MM:SS):" />
+        <TextField fx:id="TransactionDate" promptText="Nhập ngày giao dịch" />
+
+        <!-- Total amount -->
+        <Label text="Tổng số tiền:" />
+        <TextField fx:id="Amount" promptText="Nhập tổng số tiền" />
+
+
+         <Button fx:id="confirmButton" onAction="#handleConfirmButtonClick" text="Xác nhận" />
+
+        <Label text="Mã phản hồi:" />
+        <Label fx:id="responseCodeLabel" text="" />
+        <Label text="Thông báo:" />
+        <Label fx:id="responseMessageLabel" text="" />
+    </VBox>
+</AnchorPane>
