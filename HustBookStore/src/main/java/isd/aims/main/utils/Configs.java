@@ -60,6 +60,11 @@ public class Configs {
 	public static final String POPUP_PATH = "fxml/popup.fxml";
 	public static final String LIST_ORDER_PATH = "fxml/list-order.fxml";
 	public static final String REFUND_REQUEST_PATH = "fxml/vnpay_refund.fxml";
+	public static final String ADMIN_HOME_PATH = "fxml/admin_home.fxml";
+	public static final String ROLE_SELECTION_PATH = "fxml/role_selection.fxml";
+	public static final String ADMIN_PRODUCT_PATH = "fxml/admin_product.fxml";
+	public static final String ADMIN_COST_PATH = "fxml/admin_cost.fxml";
+	public static final String ADMIN_STATISTICS_PATH = "fxml/admin_statistics.fxml";
 
 	public static Font REGULAR_FONT = Font.font("Segoe UI", FontWeight.NORMAL, FontPosture.REGULAR, 24);
 

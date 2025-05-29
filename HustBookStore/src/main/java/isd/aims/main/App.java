@@ -15,50 +15,40 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class App extends Application {
-
-    @FXML
-    ImageView logo;
-
-    @SuppressWarnings("exports")
     @Override
     public void start(Stage primaryStage) {
         try {
-
-            // initialize the scene
-            StackPane root = (StackPane) FXMLLoader.load(getClass().getResource(Configs.SPLASH_SCREEN_PATH));
-            Scene scene = new Scene(root);
-            primaryStage.setScene(scene);
+            // Splash screen
+            StackPane splashRoot = FXMLLoader.load(getClass().getResource(Configs.SPLASH_SCREEN_PATH));
+            Scene splashScene = new Scene(splashRoot);
+            primaryStage.setScene(splashScene);
             primaryStage.show();
 
-            // Load splash screen with fade in effect
-            FadeTransition fadeIn = new FadeTransition(Duration.seconds(2), root);
+            // Fade in
+            FadeTransition fadeIn = new FadeTransition(Duration.seconds(2), splashRoot);
             fadeIn.setFromValue(0);
             fadeIn.setToValue(1);
-            fadeIn.setCycleCount(1);
 
-            // Finish splash with fade out effect
-            FadeTransition fadeOut = new FadeTransition(Duration.seconds(1), root);
+            // Fade out
+            FadeTransition fadeOut = new FadeTransition(Duration.seconds(1), splashRoot);
             fadeOut.setFromValue(1);
             fadeOut.setToValue(0);
-            fadeOut.setCycleCount(1);
 
-            // After fade in, start fade out
-            fadeIn.play();
-            fadeIn.setOnFinished((e) -> {
-                fadeOut.play();
-            });
-
-            // After fade out, load actual content
-            fadeOut.setOnFinished((e) -> {
+            fadeIn.setOnFinished(e -> fadeOut.play());
+            fadeOut.setOnFinished(e -> {
                 try {
-                    HomeForm homeHandler = new HomeForm(primaryStage, Configs.HOME_PATH);
-                    homeHandler.setScreenTitle("Home Screen");
-                    homeHandler.setImage();
-                    homeHandler.show();
-                } catch (IOException e1) {
-                    e1.printStackTrace();
+                    // Load role selection
+                    Scene roleScene = new Scene(
+                            FXMLLoader.load(getClass().getResource(Configs.ROLE_SELECTION_PATH))
+                    );
+                    primaryStage.setScene(roleScene);
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
             });
+
+            fadeIn.play();
+
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -67,5 +57,4 @@ public class App extends Application {
     public static void main(String[] args) {
         launch(args);
     }
-
 }

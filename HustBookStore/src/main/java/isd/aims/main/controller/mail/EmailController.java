@@ -13,8 +13,8 @@ import java.util.Properties;
 
 public class EmailController {
     private final Properties properties = new Properties();
-    private final String username = "anh.vv993@gmail.com";
-    private final String password = "qhaxtavgdfkekcrv";
+    private final String username = "nhatminh2k22k3@gmail.com";
+    private final String password = "jboombclnroqrwmw";
 
     public EmailController() {
         properties.put("mail.smtp.auth", "true");

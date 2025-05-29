@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<AnchorPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="isd.aims.main.RoleSelectionController"
+            prefWidth="800.0" prefHeight="600.0">
+    <children>
+        <VBox spacing="20" alignment="CENTER"
+              prefWidth="800.0" prefHeight="600.0"
+              AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+              AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+            <Label text="Chọn vai trò" style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+            <Button fx:id="btnUser" text="Người dùng" onAction="#onUser" prefWidth="150"/>
+            <Button fx:id="btnAdmin" text="Quản trị viên" onAction="#onAdmin" prefWidth="150"/>
+        </VBox>
+    </children>
+</AnchorPane>

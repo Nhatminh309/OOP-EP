@@ -12,8 +12,8 @@ import java.util.*;
 public class VNPayConfig {
     public static String vnp_PayUrl = "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html";
     public static String vnp_ReturnUrl = "http://127.0.0.1:50387"; // Trả về ip của máy sau khi thanh toán
-    public static String vnp_TmnCode = "9Y3RURT9"; // mã website
-    public static String secretKey = "XK1CYUCQ51CHIN364OBF474SBL8DEZPD"; // Chuỗi bí mật tạo checksum
+    public static String vnp_TmnCode = "S9AYY3P0"; // mã website
+    public static String secretKey = "MY6M8POSRN60UT9DK63OFCBI11ZUVX3P"; // Chuỗi bí mật tạo checksum
     // URL truy vấn kết quả giao dịch - hoàn tiền
     public static String vnp_ApiUrl = "https://sandbox.vnpayment.vn/merchant_webapi/api/transaction";
 

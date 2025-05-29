@@ -20,4 +20,7 @@ module isd.aims.main {
     exports isd.aims.main;
     exports isd.aims.main.views;
     opens isd.aims.main.views.detail to javafx.fxml;
+
+    opens isd.aims.main.views.admin to javafx.fxml;
+    exports isd.aims.main.views.admin;
 }

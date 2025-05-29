@@ -52,6 +52,7 @@ public class VNPayPaymentMethod implements IPaymentMethod {
     @Override
     public String makePaymentRequest(int amount, String content) throws UnsupportedEncodingException {
         PayRequestVnPay payRequest = new PayRequestVnPay(amount, content);
+        System.out.println("VNPay: " + payRequest.generateURL());
         return payRequest.generateURL();
     }
 
