@@ -24,7 +24,7 @@ public class RoleSelectionController {
     @FXML
     private void onAdmin() throws IOException {
         Stage stage = (Stage) btnAdmin.getScene().getWindow();
-        BaseForm adminHome = new BaseForm(stage, Configs.ADMIN_HOME_PATH);
+        BaseForm adminHome = new AdminHome(stage);
         adminHome.show();
     }
 }

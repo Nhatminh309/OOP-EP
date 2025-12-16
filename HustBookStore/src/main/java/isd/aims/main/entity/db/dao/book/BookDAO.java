@@ -5,6 +5,7 @@ import isd.aims.main.entity.db.dao.cd.CdDAO;
 import isd.aims.main.entity.media.Book;
 
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,13 +36,14 @@ public class BookDAO extends DAO<Book> {
         return null;
     }
 
+    private static final SimpleDateFormat SQL_DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd");
     @Override
     public Book add(Book book) {
         String query = "INSERT INTO Book (id, author, coverType, publisher, publishDate, numOfPages, language, bookCategory) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try {
             executeUpdate(query, book.getId(), book.getAuthor(), book.getCoverType(),
-                    book.getPublisher(), book.getPublishDate(), book.getNumOfPages(),
+                    book.getPublisher(), SQL_DATE_FORMAT.format(book.getPublishDate()), book.getNumOfPages(),
                     book.getLanguage(), book.getBookCategory());
             return book;
         } catch (SQLException e) {

@@ -50,15 +50,15 @@ public class MediaForm extends FXMLForm {
         super(screenPath);
         this.media = media;
         this.home = home;
-        updateQuantity = media.getQuantity();
+        updateQuantity = media.getQuantityFromDB();
         addToCartBtn.setOnMouseClicked(event -> {
             try {
                 //Check remaining quantity after buying media in Detail Screen
                 CartMedia checkMediaInCart = home.getBController().checkMediaInCart(media);
                 if(checkMediaInCart != null) {
-                    updateQuantity = media.getQuantity() - checkMediaInCart.getQuantity();
+                    updateQuantity = media.getQuantityFromDB() - checkMediaInCart.getQuantity();
                 } else {
-                    updateQuantity = media.getQuantity();
+                    updateQuantity = media.getQuantityFromDB();
                 }
                 if (spinnerChangeNumber.getValue() > updateQuantity) throw new MediaNotAvailableException();
                 Cart cart = Cart.getCart();
@@ -66,11 +66,11 @@ public class MediaForm extends FXMLForm {
                 CartMedia mediaInCart = home.getBController().checkMediaInCart(media);
                 if (mediaInCart != null) {
                     mediaInCart.setQuantity(mediaInCart.getQuantity() + spinnerChangeNumber.getValue());
-                    updateQuantity = media.getQuantity() - mediaInCart.getQuantity();
+                    updateQuantity = media.getQuantityFromDB() - mediaInCart.getQuantity();
                 }else{
                     CartMedia cartMedia = new CartMedia(media, cart, spinnerChangeNumber.getValue(), media.getPrice());
                     cart.getListMedia().add(cartMedia);
-                    updateQuantity = media.getQuantity() - spinnerChangeNumber.getValue();
+                    updateQuantity = media.getQuantityFromDB() - spinnerChangeNumber.getValue();
                     LOGGER.info("Added " + cartMedia.getQuantity() + " " + media.getTitle() + " to cart");
                 }
                 // subtract the quantity and redisplay

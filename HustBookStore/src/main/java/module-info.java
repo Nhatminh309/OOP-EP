@@ -6,6 +6,7 @@ module isd.aims.main {
     requires static lombok;
     requires jakarta.mail;
     requires org.json;
+    requires javafx.graphics;
 
     opens isd.aims.main to javafx.fxml;
     opens isd.aims.main.views to javafx.fxml;

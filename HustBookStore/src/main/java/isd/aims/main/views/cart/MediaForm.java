@@ -87,7 +87,7 @@ public class MediaForm extends FXMLForm {
 			try {
 				Cart.getCart().removeCartMedia(cartMedia); // update user cart
 				cartScreen.updateCart(); // re-display user cart
-				int reupdated_quantity = cartMedia.getMedia().getQuantity(); // re-update quantity of media in Home screen
+				int reupdated_quantity = cartMedia.getMedia().getQuantityFromDB(); // re-update quantity of media in Home screen
 				cartMedia.getMedia().setQuantity(reupdated_quantity);
 				LOGGER.info("Deleted " + cartMedia.getMedia().getTitle() + " from the cart");
 			} catch (SQLException exp) {
@@ -106,7 +106,7 @@ public class MediaForm extends FXMLForm {
 		spinner.setOnMouseClicked( e -> {
 			try {
 				int numOfProd = this.spinner.getValue();
-				int remainQuantity = cartMedia.getMedia().getQuantity();
+				int remainQuantity = cartMedia.getMedia().getQuantityFromDB();
 				LOGGER.info("NumOfProd: " + numOfProd + " -- remainOfProd: " + remainQuantity);
 				if (numOfProd > remainQuantity){
 					LOGGER.info("product " + cartMedia.getMedia().getTitle() + " only remains " + remainQuantity + " (required " + numOfProd + ")");

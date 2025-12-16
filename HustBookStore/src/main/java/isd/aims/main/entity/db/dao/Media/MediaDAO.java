@@ -5,9 +5,11 @@ import isd.aims.main.entity.db.dao.order_media.OrderMediaDAO;
 import isd.aims.main.entity.media.Media;
 import isd.aims.main.entity.order.OrderMedia;
 
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+
+import static isd.aims.main.entity.db.SQLiteConnection.getConnection;
 
 public class MediaDAO extends DAO<Media> {
     private static final MediaDAO mediaDAO = new MediaDAO();
@@ -38,16 +40,41 @@ public class MediaDAO extends DAO<Media> {
 
     @Override
     public Media add(Media media) {
-        String query = "INSERT INTO media (type, category, price, quantity, title, value, imageUrl) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?)";
-        try {
-            executeUpdate(query, media.getType(), media.getCategory(), media.getPrice(), media.getQuantity(), media.getTitle(), media.getValue(), media.getImageURL());
-            return media;
+        String query = "INSERT INTO media (type, category, price, quantity, title, value, imageUrl) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setString(1, media.getType());
+            stmt.setString(2, media.getCategory());
+            stmt.setInt(3, media.getPrice());
+            stmt.setInt(4, media.getQuantity());
+            stmt.setString(5, media.getTitle());
+            stmt.setInt(6, media.getValue());
+            stmt.setString(7, media.getImageURL());
+
+            int affectedRows = stmt.executeUpdate();
+            if (affectedRows == 0) {
+                throw new SQLException("Insert media failed, no rows affected.");
+            }
+
+            // Lấy id vừa insert theo kiểu SQLite
+            try (Statement stmt2 = conn.createStatement();
+                 ResultSet rs = stmt2.executeQuery("SELECT last_insert_rowid()")) {
+                if (rs.next()) {
+                    int id = rs.getInt(1);
+                    media.setId(id);
+                    return media;
+                } else {
+                    throw new SQLException("Insert media failed, no ID obtained.");
+                }
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
         return null;
     }
+
+
 
     @Override
     public boolean update(Media media) {

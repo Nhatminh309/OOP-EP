@@ -139,12 +139,8 @@ public class VNPayPaymentMethod implements IPaymentMethod {
                 // cập nhật số lượng bảng media
                 MediaDAO mediaDAO = MediaDAO.getInstance();
                 Media curMedia = mediaDAO.getById(e.getMedia().getId());
-                try {
-                    curMedia.setQuantity(curMedia.getQuantity() - e.getQuantity());
-                    mediaDAO.update(curMedia);
-                } catch (SQLException ex) {
-                    throw new RuntimeException(ex);
-                }
+                curMedia.setQuantity(curMedia.getQuantity() - e.getQuantity());
+                mediaDAO.update(curMedia);
             });
 
             // lưu paymentTransaction vào db, trước đó cần đẩy thông tin order id vào

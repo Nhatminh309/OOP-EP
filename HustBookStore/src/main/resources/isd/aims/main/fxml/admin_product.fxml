@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="480.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" layoutX="20" layoutY="10" spacing="10">
+            <children>
+                <ImageView fx:id="aimsImage" fitHeight="23.0" fitWidth="110.0" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
+                    <image>
+                        <Image url="@../fxml/images/Logo.png" />
+                    </image>
+                </ImageView>
+                <Label text="Quản lý Media" textFill="#5091e6">
+                    <font>
+                        <Font size="20" />
+                    </font>
+                </Label>
+            </children>
+        </HBox>
+
+        <!-- Tab Buttons -->
+        <HBox layoutX="20" layoutY="50" spacing="15">
+            <children>
+                <Button onAction="#showBookForm" text="Thêm Sách" />
+                <Button onAction="#showDVDForm" text="Thêm DVD" />
+                <Button onAction="#showCDForm" text="Thêm CD" />
+            </children>
+        </HBox>
+
+        <!-- Forms Container -->
+        <StackPane fx:id="formContainer" layoutX="20" layoutY="90" prefHeight="370" prefWidth="660">
+            <children>
+                <!-- Book Form -->
+                <GridPane fx:id="bookForm" hgap="8" vgap="8" visible="false">
+                    <padding>
+                        <Insets bottom="10" left="10" right="10" top="10" />
+                    </padding>
+                    <!-- Media fields -->
+                    <Label text="Type:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="mediaType" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    <Label text="Category:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="mediaCategory" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    <Label text="Price:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="mediaPrice" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    <Label text="Quantity:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <TextField fx:id="mediaQuantity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    <Label text="Title:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <TextField fx:id="mediaTitle" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                    <Label text="Value:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                    <TextField fx:id="mediaValue" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                    <Label text="Image URL:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                    <HBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                        <children>
+                            <TextField fx:id="mediaImageUrl" prefWidth="180"/>
+                            <Button text="Chọn ảnh" onAction="#chooseBookImage"/>
+                        </children>
+                    </HBox>
+                    <!-- Book-specific fields -->
+                    <Label text="Author:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                    <TextField fx:id="bookAuthor" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                    <Label text="Cover Type:" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                    <TextField fx:id="bookCoverType" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                    <Label text="Publisher:" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                    <TextField fx:id="bookPublisher" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                    <Label text="Publish Date:" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+                    <DatePicker fx:id="bookPublishDate" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+                    <Label text="Number of Pages:" GridPane.columnIndex="0" GridPane.rowIndex="11" />
+                    <TextField fx:id="bookPages" GridPane.columnIndex="1" GridPane.rowIndex="11" />
+                    <Label text="Language:" GridPane.columnIndex="0" GridPane.rowIndex="12" />
+                    <TextField fx:id="bookLanguage" GridPane.columnIndex="1" GridPane.rowIndex="12" />
+                    <Label text="Book Category:" GridPane.columnIndex="0" GridPane.rowIndex="13" />
+                    <TextField fx:id="bookCategory" GridPane.columnIndex="1" GridPane.rowIndex="13" />
+
+                    <Button onAction="#saveBook" text="Lưu Sách" GridPane.columnIndex="1" GridPane.rowIndex="14" />
+                </GridPane>
+
+                <!-- DVD Form -->
+                <GridPane fx:id="dvdForm" hgap="8" vgap="8" visible="false">
+                    <padding>
+                        <Insets bottom="10" left="10" right="10" top="10" />
+                    </padding>
+                    <!-- Media fields -->
+                    <Label text="Type:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="mediaTypeDVD" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    <Label text="Category:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="mediaCategoryDVD" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    <Label text="Price:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="mediaPriceDVD" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    <Label text="Quantity:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <TextField fx:id="mediaQuantityDVD" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    <Label text="Title:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <TextField fx:id="mediaTitleDVD" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                    <Label text="Value:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                    <TextField fx:id="mediaValueDVD" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                    <Label text="Image URL:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                    <HBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                        <children>
+                            <TextField fx:id="mediaImageUrlDVD" prefWidth="180"/>
+                            <Button text="Chọn ảnh" onAction="#chooseDVDImage"/>
+                        </children>
+                    </HBox>
+                    <!-- DVD-specific fields -->
+                    <Label text="Disc Type:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                    <TextField fx:id="dvdDiscType" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                    <Label text="Director:" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                    <TextField fx:id="dvdDirector" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                    <Label text="Runtime:" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                    <TextField fx:id="dvdRuntime" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                    <Label text="Studio:" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+                    <TextField fx:id="dvdStudio" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+                    <Label text="Subtitle:" GridPane.columnIndex="0" GridPane.rowIndex="11" />
+                    <TextField fx:id="dvdSubtitle" GridPane.columnIndex="1" GridPane.rowIndex="11" />
+                    <Label text="Release Date:" GridPane.columnIndex="0" GridPane.rowIndex="12" />
+                    <DatePicker fx:id="dvdReleaseDate" GridPane.columnIndex="1" GridPane.rowIndex="12" />
+                    <Label text="Film Type:" GridPane.columnIndex="0" GridPane.rowIndex="13" />
+                    <TextField fx:id="dvdFilmType" GridPane.columnIndex="1" GridPane.rowIndex="13" />
+
+                    <Button onAction="#saveDVD" text="Lưu DVD" GridPane.columnIndex="1" GridPane.rowIndex="14" />
+                </GridPane>
+
+                <!-- CD Form -->
+                <GridPane fx:id="cdForm" hgap="8" vgap="8" visible="false">
+                    <padding>
+                        <Insets bottom="10" left="10" right="10" top="10" />
+                    </padding>
+                    <!-- Media fields -->
+                    <Label text="Type:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="mediaTypeCD" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    <Label text="Category:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="mediaCategoryCD" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    <Label text="Price:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="mediaPriceCD" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    <Label text="Quantity:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <TextField fx:id="mediaQuantityCD" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    <Label text="Title:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <TextField fx:id="mediaTitleCD" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                    <Label text="Value:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                    <TextField fx:id="mediaValueCD" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                    <Label text="Image URL:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                    <HBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                        <children>
+                            <TextField fx:id="mediaImageUrlCD" prefWidth="180"/>
+                            <Button text="Chọn ảnh" onAction="#chooseCDImage"/>
+                        </children>
+                    </HBox>
+                    <!-- CD-specific fields -->
+                    <Label text="Artist:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                    <TextField fx:id="cdArtist" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                    <Label text="Record Label:" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                    <TextField fx:id="cdRecordLabel" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                    <Label text="Music Type:" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                    <TextField fx:id="cdMusicType" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                    <Label text="Released Date:" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+                    <DatePicker fx:id="cdReleaseDate" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+
+                    <Button onAction="#saveCD" text="Lưu CD" GridPane.columnIndex="1" GridPane.rowIndex="11" />
+                </GridPane>
+            </children>
+        </StackPane>
+    </children>
+</AnchorPane>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <VBox alignment="CENTER" spacing="16" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+            <children>
+                <HBox alignment="CENTER_LEFT" layoutX="20" layoutY="10" spacing="10">
+                    <children>
+                        <ImageView fx:id="aimsImage" fitHeight="23.0" fitWidth="110.0" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
+                            <image>
+                                <Image url="@../fxml/images/Logo.png" />
+                            </image>
+                        </ImageView>
+                        <Label text="Thống kê lợi nhuận" textFill="#5091e6">
+                            <font>
+                                <Font size="20" />
+                            </font>
+                        </Label>
+                    </children>
+                </HBox>
+                <Label style="-fx-font-size: 20px;" text="BÁO CÁO LỢI NHUẬN" />
+                <HBox alignment="CENTER" spacing="12">
+                    <children>
+                        <Label text="Từ ngày:" />
+                        <DatePicker fx:id="startDatePicker" />
+                        <Label text="đến" />
+                        <DatePicker fx:id="endDatePicker" />
+                        <Button onAction="#onCalcProfit" text="Tính lợi nhuận" />
+                    </children>
+                </HBox>
+                <TableView fx:id="profitTable" prefWidth="600">
+                    <columns>
+                        <TableColumn fx:id="idCol" text="ID" />
+                        <TableColumn fx:id="titleCol" prefWidth="105.99999237060547" text="Tên Sản phẩm" />
+                        <TableColumn fx:id="priceCol" prefWidth="95.20001220703125" text="Giá bán" />
+                        <TableColumn fx:id="valueCol" prefWidth="101.5999755859375" text="Giá nhập" />
+                        <TableColumn fx:id="qtyCol" prefWidth="90.4000244140625" text="Số lượng bán" />
+                        <TableColumn fx:id="profitCol" prefWidth="126.39999389648438" text="Lợi nhuận" />
+                    </columns>
+                </TableView>
+                <Label fx:id="resultLabel" style="-fx-font-size: 16px; -fx-text-fill: #2962FF;" />
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

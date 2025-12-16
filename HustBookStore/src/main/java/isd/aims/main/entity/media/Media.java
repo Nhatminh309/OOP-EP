@@ -46,7 +46,17 @@ public class Media {
         //stm = DBConnection.getConnection().createStatement();
     }
 
-    public int getQuantity() throws SQLException{
+    public Media (String type, String category, int price, int quantity, String title, int value, String imageUrl){
+        this.type = type;
+        this.category = category;
+        this.price = price;
+        this.quantity = quantity;
+        this.title = title;
+        this.value = value;
+        this.imageURL = imageUrl;
+    }
+
+    public int getQuantityFromDB() throws SQLException{
         int updated_quantity = getMediaById(id).quantity;
         this.quantity = updated_quantity;
         return updated_quantity;
@@ -167,4 +177,7 @@ public class Media {
                 "}";
     }
 
+    public int getQuantity() {
+        return quantity;
+    }
 }
